@@ -1,21 +1,162 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Student Planner</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <main class="planner-layout">
+    <ion-grid class="summary-grid">
+      <ion-row>
+        <ion-col size="12" size-sm="4">
+          <ion-card class="summary-card summary-card-pending">
+            <ion-card-content>
+              <strong>{{ pendingCount }}</strong>
+              <p>Pending</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
-  </div>
+        <ion-col size="12" size-sm="4">
+          <ion-card class="summary-card summary-card-completed">
+            <ion-card-content>
+              <strong>{{ completedCount }}</strong>
+              <p>Completed</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-sm="4">
+          <ion-card class="summary-card summary-card-overdue">
+            <ion-card-content>
+              <strong>{{ overdueCount }}</strong>
+              <p>Overdue</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-card class="task-form-card">
+      <ion-card-header>
+        <ion-card-title>
+          {{ editingId ? 'Edit task' : 'Add a task' }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item>
+          <ion-input
+            label="Task"
+            labelPlacement="stacked"
+            placeholder="e.g. Read chapter 4"
+            [(ngModel)]="title">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Subject"
+            labelPlacement="stacked"
+            placeholder="e.g. Biology"
+            [(ngModel)]="subject">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Due date"
+            labelPlacement="stacked"
+            type="date"
+            [(ngModel)]="dueDate">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-select
+            label="Priority"
+            labelPlacement="stacked"
+            [(ngModel)]="priority">
+            <ion-select-option value="Low">Low</ion-select-option>
+            <ion-select-option value="Medium">Medium</ion-select-option>
+            <ion-select-option value="High">High</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-button expand="block" class="ion-margin-top" (click)="saveTask()">
+          {{ editingId ? 'Save changes' : 'Add task' }}
+        </ion-button>
+
+        @if (editingId) {
+          <ion-button expand="block" fill="clear" (click)="cancelEdit()">
+            Cancel editing
+          </ion-button>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <div class="task-controls">
+      <ion-searchbar
+        placeholder="Search tasks or subjects"
+        [(ngModel)]="searchText">
+      </ion-searchbar>
+
+      <ion-item class="filter-item">
+        <ion-select label="Show" [(ngModel)]="filter">
+          <ion-select-option value="All">All tasks</ion-select-option>
+          <ion-select-option value="Pending">Pending</ion-select-option>
+          <ion-select-option value="Completed">Completed</ion-select-option>
+          <ion-select-option value="Overdue">Overdue</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    @if (tasks.length === 0) {
+      <ion-card class="empty-state">
+        <ion-card-content>
+          No tasks match your search or filter.
+        </ion-card-content>
+      </ion-card>
+    } @else {
+      <ion-list class="task-list">
+        @for (task of tasks; track task.id) {
+          <ion-item class="task-row">
+            <ion-checkbox
+              slot="start"
+              [checked]="task.completed"
+              (ionChange)="toggleTask(task)">
+            </ion-checkbox>
+
+            <ion-label>
+              <h2 [class.completed]="task.completed">{{ task.title }}</h2>
+              <p>{{ task.subject }} · Due {{ task.dueDate }}</p>
+              <p>
+                Priority: {{ task.priority }}
+                @if (!task.completed && isOverdue(task)) {
+                  · Overdue
+                }
+              </p>
+            </ion-label>
+
+            <ion-button
+              slot="end"
+              fill="clear"
+              (click)="editTask(task)"
+              aria-label="Edit task">
+              Edit
+            </ion-button>
+
+            <ion-button
+              slot="end"
+              fill="clear"
+              color="danger"
+              (click)="confirmDelete(task)"
+              aria-label="Delete task">
+              Delete
+            </ion-button>
+          </ion-item>
+        }
+      </ion-list>
+    }
+  </main>
 </ion-content>

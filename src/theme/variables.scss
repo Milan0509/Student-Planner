@@ -1,2 +1,29 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+:root {
+  --floral-white: #fffcf2ff;
+  --dust-grey: #ccc5b9ff;
+  --charcoal-brown: #403d39ff;
+  --carbon-black: #252422ff;
+  --spicy-paprika: #eb5e28ff;
+  --page-background: var(--dust-grey);
+
+  --ion-background-color: var(--dust-grey);
+  --ion-text-color: var(--carbon-black);
+  --ion-color-primary: var(--spicy-paprika);
+  --ion-color-primary-rgb: 235, 94, 40;
+  --ion-color-primary-contrast: #fffcf2;
+  --ion-color-primary-contrast-rgb: 255, 252, 242;
+  --ion-color-primary-shade: #cf5323;
+  --ion-color-primary-tint: #ed6e3e;
+}
+
+.ion-color-primary {
+  --ion-color-base: var(--ion-color-primary);
+  --ion-color-base-rgb: var(--ion-color-primary-rgb);
+  --ion-color-contrast: var(--ion-color-primary-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-primary-contrast-rgb);
+  --ion-color-shade: var(--ion-color-primary-shade);
+  --ion-color-tint: var(--ion-color-primary-tint);
+}

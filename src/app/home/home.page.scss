@@ -1,27 +1,313 @@
-#container {
+
+:host {
+  --app-shadow: 0 14px 35px rgb(37 36 34 / 10%);
+  --app-shadow-soft: 0 8px 20px rgb(37 36 34 / 8%);
+  background: var(--dust-grey);
+  color: var(--carbon-black);
+}
+
+ion-toolbar {
+  --background: var(--carbon-black);
+  --color: var(--floral-white);
+  --border-width: 0;
+  min-height: 68px;
+}
+
+ion-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+ion-content {
+  --background:
+    radial-gradient(circle at 85% 12%, rgb(235 94 40 / 12%), transparent 22rem),
+    linear-gradient(145deg, var(--floral-white) 0%, var(--dust-grey) 130%);
+}
+
+.planner-layout {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: clamp(12px, 2.5vw, 28px) 0 48px;
+}
+
+.summary-grid {
+  padding: 0;
+  margin-bottom: 18px;
+}
+
+.summary-card {
+  min-height: 118px;
+  margin: 6px;
+  overflow: hidden;
+  border: 1px solid rgb(64 61 57 / 8%);
+  border-radius: 18px;
+  background: rgb(255 252 242 / 92%);
+  box-shadow: var(--app-shadow-soft);
+
+  ion-card-content {
+    display: grid;
+    align-content: center;
+    min-height: 116px;
+    padding: 20px 22px;
+  }
+
+  strong {
+    color: var(--carbon-black);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1;
+  }
+
+  p {
+    margin: 7px 0 0;
+    color: rgb(64 61 57 / 72%);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+  }
+}
+
+.summary-card-pending::before {
+  background: var(--spicy-paprika);
+}
+
+.summary-card-completed::before {
+  background: var(--charcoal-brown);
+}
+
+.summary-card-overdue::before {
+  background: var(--carbon-black);
+}
+
+.task-form-card,
+.empty-state {
+  border: 1px solid rgb(64 61 57 / 10%);
+  border-radius: 20px;
+  background: rgb(255 252 242 / 94%);
+  box-shadow: var(--app-shadow);
+}
+
+.task-form-card {
+  margin: 6px;
+
+  ion-card-header {
+    padding: 20px 22px 8px;
+  }
+
+  ion-card-title {
+    color: var(--carbon-black);
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  ion-card-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    padding: 10px 16px 18px;
+  }
+
+  ion-item {
+    --background: rgb(204 197 185 / 18%);
+    --border-radius: 12px;
+    --border-width: 0;
+    --inner-border-width: 0;
+    --padding-start: 12px;
+    border: 1px solid rgb(64 61 57 / 10%);
+  }
+
+  ion-button {
+    --border-radius: 12px;
+    height: 48px;
+  }
+
+  ion-button[fill='clear'] {
+    --color: var(--charcoal-brown);
+  }
+}
+
+ion-input,
+ion-select {
+  --highlight-color-valid: var(--spicy-paprika);
+  --highlight-color-focused: var(--spicy-paprika);
+  --color: var(--carbon-black);
+  --label-color: var(--carbon-black);
+  --placeholder-color: var(--carbon-black);
+  --placeholder-opacity: 1;
+}
+
+ion-input::part(input),
+ion-input::part(native),
+ion-select::part(label),
+ion-select::part(text),
+ion-select::part(placeholder) {
+  color: var(--carbon-black);
+  opacity: 1;
+}
+
+.task-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 6px 8px;
+}
+
+ion-searchbar {
+  --background: rgb(255 252 242 / 94%);
+  --border-radius: 14px;
+  --box-shadow: var(--app-shadow-soft);
+  --color: var(--carbon-black);
+  --icon-color: var(--spicy-paprika);
+  --placeholder-color: var(--carbon-black);
+  --placeholder-opacity: 1;
+  padding: 0;
+}
+
+ion-searchbar::part(input) {
+  color: var(--carbon-black);
+  opacity: 1;
+}
+
+.filter-item {
+  --background: rgb(255 252 242 / 94%);
+  --border-radius: 14px;
+  --border-color: rgb(64 61 57 / 10%);
+  --border-style: solid;
+  --border-width: 1px;
+  --inner-border-width: 0;
+  --padding-start: 12px;
+  --min-height: 52px;
+  box-shadow: var(--app-shadow-soft);
+}
+
+.task-list {
+  margin: 6px;
+  border-radius: 20px;
+  background: transparent;
+  padding: 0;
+}
+
+.task-row {
+  --background: rgb(255 252 242 / 94%);
+  --border-radius: 16px;
+  --inner-border-width: 0;
+  --padding-start: 16px;
+  --padding-end: 10px;
+  --min-height: 94px;
+  margin: 8px 0;
+  border: 1px solid rgb(64 61 57 / 9%);
+  border-radius: 16px;
+  box-shadow: var(--app-shadow-soft);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+
+  &:hover {
+    --background: rgb(255 252 242);
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow);
+  }
+
+  ion-label {
+    margin: 14px 12px;
+
+    h2 {
+      color: var(--carbon-black);
+      font-size: 1.05rem;
+      font-weight: 800;
+
+      &.completed {
+        color: rgb(64 61 57 / 48%);
+        text-decoration: line-through;
+      }
+    }
+
+    p {
+      color: var(--carbon-black);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+  }
+
+  ion-button {
+    --border-radius: 10px;
+    --padding-start: 10px;
+    --padding-end: 10px;
+  }
+}
+
+ion-checkbox {
+  --border-color: rgb(64 61 57 / 42%);
+  --border-radius: 6px;
+  --checkbox-background: rgb(255 252 242 / 94%);
+  --checkbox-background-checked: var(--spicy-paprika);
+  --border-color-checked: var(--spicy-paprika);
+  --checkmark-color: var(--floral-white);
+}
+
+.empty-state {
+  margin: 10px 6px;
   text-align: center;
 
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  ion-card-content {
+    color: rgb(64 61 57 / 68%);
+    padding: 36px 20px;
+  }
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+ion-button:not([disabled]) {
+  --background: var(--spicy-paprika);
+  --background-hover: var(--charcoal-brown);
+  --border-radius: 12px;
+  --color: var(--floral-white);
+  --box-shadow: 0 8px 16px rgb(235 94 40 / 20%);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+@media (max-width: 767px) {
+  .planner-layout {
+    padding-top: 10px;
+  }
 
-  color: #8c8c8c;
+  .summary-grid ion-col {
+    padding: 2px 0;
+  }
 
-  margin: 0;
-}
+  .summary-card {
+    min-height: 96px;
 
-#container a {
-  text-decoration: none;
+    ion-card-content {
+      min-height: 94px;
+    }
+  }
+
+  .task-form-card ion-card-content {
+    grid-template-columns: 1fr;
+  }
+
+  .task-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .task-row {
+    --min-height: 112px;
+
+    ion-button {
+      width: 44px;
+      font-size: 0;
+
+      &::part(native) {
+        width: 44px;
+      }
+    }
+  }
 }
